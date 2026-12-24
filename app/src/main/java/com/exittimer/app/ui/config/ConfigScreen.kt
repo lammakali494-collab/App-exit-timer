@@ -1,5 +1,6 @@
 package com.exittimer.app.ui.config
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -99,6 +100,5 @@ private fun FlowPresetRow(presets: List<Int>, onPick: (Int) -> Unit) {
     }
 }
 
-// Small helper to keep ListItem clickable without pulling in Material ripple boilerplate inline above.
 private fun Modifier.clickableRow(onClick: () -> Unit): Modifier =
-    this.then(androidx.compose.foundation.clickable(onClick = onClick))
+    this.clickable(onClick = onClick)
