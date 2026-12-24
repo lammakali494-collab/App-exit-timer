@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        PACKAGE_USAGE_STATS: special access permission, granted manually by the user via
+        Settings > Apps > Special access > Usage access. Required by UsageStatsManager to
+        detect which foreground app is currently running.
+    -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!--
+        No <uses-permission> entry exists for "force stop any app" (FORCE_STOP_PACKAGES) or
+        for killing another app's foreground process: that permission is signature|system
+        and is not grantable to a normal installed application, Device Owner or not.
+        Hard-stop capability in this app is implemented exclusively through
+        DevicePolicyManager.setPackagesSuspended(), which IS available to a Device Owner app.
+        See DeviceOwnerManager.kt and README.md for the full explanation of what this API
+        does and does not guarantee.
+    -->
+
+    <application
+        android:name=".AppExitTimerApplication"
+        android:allowBackup="false"
+        android:label="App Exit Timer"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.AppExitTimer"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppExitTimer">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".service.MonitoringForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="app-usage-timer-enforcement" />
+        </service>
+
+        <receiver
+            android:name=".service.BootRestoreReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".admin.ExitTimerDeviceAdminReceiver"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_policies" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.DEVICE_OWNER_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

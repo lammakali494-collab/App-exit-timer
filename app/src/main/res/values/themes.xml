@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        This is only the platform window/status-bar theme used before Compose takes over
+        (splash background, status bar color). All actual UI theming — Dark/Light/Follow
+        System, Holo Blue accents — is driven by AppExitTimerTheme (Compose) in
+        ui/theme/Theme.kt, selected at runtime from the user's saved preference.
+    -->
+    <style name="Theme.AppExitTimer" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
+        <item name="android:statusBarColor">@color/ic_launcher_background</item>
+        <item name="android:navigationBarColor">@color/ic_launcher_background</item>
+    </style>
+</resources>
